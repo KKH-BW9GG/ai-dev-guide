@@ -1,0 +1,20 @@
+---
+import type { Lang } from '../i18n/translations';
+import { useTranslations } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<footer class="border-t border-surface-200 py-8 mt-16">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center text-sm text-surface-700">
+    <p>{t('footer.builtWith')}</p>
+    <p class="mt-1 text-surface-300">
+      &copy; {new Date().getFullYear()} AI Dev Guide
+    </p>
+  </div>
+</footer>

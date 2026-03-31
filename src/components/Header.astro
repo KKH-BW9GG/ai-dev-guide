@@ -1,0 +1,44 @@
+---
+import type { Lang } from '../i18n/translations';
+import { useTranslations, getLocalizedPath } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const switchLang = lang === 'ja' ? 'en' : 'ja';
+const currentPath = Astro.url.pathname;
+
+function getSwitchUrl(): string {
+  if (lang === 'ja') {
+    return `/en${currentPath}`;
+  }
+  return currentPath.replace(/^\/en/, '') || '/';
+}
+---
+
+<header class="border-b border-surface-200 bg-white/80 backdrop-blur-sm sticky top-0 z-50">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <a href={getLocalizedPath('/', lang)} class="flex items-center gap-2 font-bold text-lg text-surface-900 hover:text-primary-600 transition-colors">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="16 18 22 12 16 6"></polyline>
+        <polyline points="8 6 2 12 8 18"></polyline>
+      </svg>
+      {t('site.title')}
+    </a>
+
+    <nav class="flex items-center gap-6 text-sm">
+      <a href={getLocalizedPath('/guides/', lang)} class="text-surface-700 hover:text-primary-600 transition-colors font-medium">
+        {t('nav.guides')}
+      </a>
+      <a href={getLocalizedPath('/about/', lang)} class="text-surface-700 hover:text-primary-600 transition-colors font-medium">
+        {t('nav.about')}
+      </a>
+      <a href={getSwitchUrl()} class="text-xs px-2.5 py-1 rounded-full border border-surface-300 text-surface-700 hover:border-primary-400 hover:text-primary-600 transition-colors">
+        {t('lang.switch')}
+      </a>
+    </nav>
+  </div>
+</header>

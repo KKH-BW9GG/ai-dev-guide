@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import { getCollection } from 'astro:content';
+import { useTranslations, extractSlug } from '../../i18n/translations';
+
+const lang = 'ja';
+const t = useTranslations(lang);
+
+const guides = (await getCollection('guides'))
+  .filter((g) => g.data.lang === lang)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title={t('guides.title')} lang={lang}>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <h1 class="text-2xl font-bold text-surface-900 mb-8">{t('guides.title')}</h1>
+    <div class="grid gap-4 sm:grid-cols-2">
+      {guides.map((guide) => (
+        <GuideCard
+          title={guide.data.title}
+          description={guide.data.description}
+          slug={extractSlug(guide.id)}
+          tags={guide.data.tags}
+          lang={lang}
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
