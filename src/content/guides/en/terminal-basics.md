@@ -1,5 +1,5 @@
 ---
-title: "Terminal Basics — It's Not Scary"
+title: "Terminal — Start Here"
 description: "The minimal terminal knowledge you need to start using AI coding tools, explained without the intimidation"
 lang: en
 tags: ["Beginner", "Terminal"]

@@ -1,5 +1,5 @@
 ---
-title: "AI Isn't Magic — What It Can't Do"
+title: "What AI Can't Do"
 description: "Set the right expectations for AI coding tools by understanding what they're great at and where they fall short"
 lang: en
 tags: ["Mindset", "Beginner"]

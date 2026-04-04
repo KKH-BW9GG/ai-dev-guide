@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://ai-dev-guide.vercel.app',
+  site: 'https://ai-dev-guide.khaoslogik.com',
   i18n: {
     defaultLocale: 'ja',
     locales: ['ja', 'en'],
